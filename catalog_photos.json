@@ -288,5 +288,105 @@
     "name": "Блок контрольных ламп 04",
     "code": "31512-3803010",
     "url": "https://uaz-orel.ru/website/var/tmp/thumb_1533__270x270.jpeg"
+  },
+  "32403-92/23": {
+    "name": "Блок контрольных ламп 05",
+    "code": "3803010-УП-05",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_5349__270x270.jpeg"
+  },
+  "24205-99/24": {
+    "name": "Блок предохранителей Г-3302, Соболь/ 3722.005-07",
+    "code": "Ф5.3722.005-07",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_2446__270x270.jpeg"
+  },
+  "22306-99/24": {
+    "name": "Блок предохранителей Г-3302,Соболь,ГАЗон/ 3722.001-15",
+    "code": "Ф5.3722.001-15",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_2447__270x270.jpeg"
+  },
+  "37297-99/24": {
+    "name": "Блок предохранителей ГАЗель Cummins 2.8/ 3722.005-10",
+    "code": "Ф5.3722.005-10",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_2448__270x270.jpeg"
+  },
+  "0006-92/24": {
+    "name": "Блок предохранителей УАЗ Хантер/ 13.02",
+    "code": "3153-3722010",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_1535__270x270.jpeg"
+  },
+  "1348/24": {
+    "name": "Блок предохранителей УАЗ Хантер/ 41.3722-01",
+    "code": "3159-3722010",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_1536__270x270.jpeg"
+  },
+  "20737/18": {
+    "name": "Блок управления стеклоподъемниками УАЗ",
+    "code": "3163-3769100",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_6123__270x270.jpeg"
+  },
+  "39126-13/31": {
+    "name": "Блок шестерен Г-53/3307/3308 4ст.КПП(под стопор)",
+    "code": "00053-12-1701306-00",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_1539__270x270.jpeg"
+  },
+  "00405-13/31": {
+    "name": "Блок шестерен Г-53/52/3307 ( н/о) зад. хода",
+    "code": "00066-11-1701082-000",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_1540__270x270.jpeg"
+  },
+  "00407-13/31": {
+    "name": "Блок шестерен Г-53/52/3307/ПАЗ (с/о) зад. хода",
+    "code": "00052-00-1701080-022",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_1541__270x270.jpeg"
+  },
+  "1465/33": {
+    "name": "Блок шестерен УАЗ (н/о) пром вала",
+    "code": "469-1701050",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_1542__270x270.jpeg"
+  },
+  "0200-С": {
+    "name": "Боковина УАЗ 469 тент правая",
+    "code": "469-5401058",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_818__270x270.jpeg"
+  },
+  "403701-16/75": {
+    "name": "Болт верхнего рычага ГАЗель- NEXT регулировочный с шайбой",
+    "code": "A21R23-2904206",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_1893__270x270.jpeg"
+  },
+  "8860-33/М": {
+    "name": "Болт М 10*1*22/гл. пары редукторного моста",
+    "code": "350204-П",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_6562__270x270.jpeg"
+  },
+  "334472-11/М": {
+    "name": "Болт М 10*1*25 /карданный ГАЗель (к-т)",
+    "code": "350007",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_5015__270x270.jpeg"
+  },
+  "1845-У28/М": {
+    "name": "Болт М 10*1*25 /карданный черный `АДС`",
+    "code": "350007",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_1172__270x270.jpeg"
+  },
+  "2542-63/М": {
+    "name": "Болт М 10*1,25*130/ крепления кузова `Хантер`, `Патриот` короткий",
+    "code": "3162-5001036",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_2455__270x270.jpeg"
+  },
+  "3371-16/М": {
+    "name": "Болт М 10*1,25*41 /крепления маховика дв. 405/406/514",
+    "code": "4062-1005127-П",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_1146__270x270.jpeg"
+  },
+  "0989-33/М": {
+    "name": "Болт М 10*1,5*55 /коробки дифференциала н/о, усилителя картера сцепления 406",
+    "code": "360001",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_4527__270x270.jpeg"
+  },
+  "1473-75/54": {
+    "name": "Болт М 12*1,25 /штуцер тормозной передний",
+    "code": "452-3501082",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_4891__270x270.jpeg"
   }
 }
