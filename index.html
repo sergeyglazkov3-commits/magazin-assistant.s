@@ -35,34 +35,127 @@ button{border:0;border-radius:13px;padding:13px 15px;font-weight:700;background:
 <div><div class="title">Помощница магазина</div><div class="sub">Автозапчасти УАЗ · ВАЗ · ГАЗель</div></div>
 </header>
 <section class="panel">
-<div class="hello" id="hello">Здравствуйте! Я ваша помощница магазина. Подберу запчасти по названию, артикулу или штрихкоду. Можно написать запрос или нажать на микрофон.</div>
+<div class="hello" id="hello">Здравствуйте! Я ваша помощница магазина. Подберу запчасти по названию, артикулу, ОКДП или штрихкоду. Можно написать запрос или нажать на микрофон.</div>
 <div class="searchrow"><input id="q" placeholder="Например: бензонасос УАЗ Буханка" autocomplete="off"><button class="voice" id="mic" aria-label="Голосовой поиск">🎙️</button></div>
 <div class="actions"><button id="clear" class="secondary">Очистить</button><button id="speak" class="secondary">🔊 Поздороваться</button><button id="autoSpeak" class="secondary" aria-pressed="true">🔈 Озвучивать поиск: вкл.</button></div>
-<div class="status" id="status" aria-live="polite"></div><div class="talking" id="talking" aria-live="polite">Голосовой помощник готова к работе.</div>
+<div class="status" id="status" aria-live="polite"></div><div class="talking" id="talking" aria-live="polite">Голосовая помощница готова к работе.</div>
 <div class="hint">Сначала проверяю остатки магазина. Если детали нет, предложу поиск у других продавцов.</div>
 </section>
 <section class="panel"><div class="bar"><label class="check"><input type="checkbox" id="inStock"> Только в наличии</label><span class="count" id="count">Загружаю каталог…</span></div><div class="list" id="results"><div class="empty">Загрузка каталога…</div></div></section>
 <div class="foot">Каталог из выгрузки ФОЛИО WinСклад. Остатки и цены соответствуют дате выгрузки и сами не обновляются.</div>
 </main>
 <script>
-let catalog=[];
-const $=id=>document.getElementById(id);
-const norm=s=>(s??'').toString().toLowerCase().replace(/ё/g,'е').replace(/[^\p{L}\p{N}.]+/gu,' ').trim();
-let autoSpeak=true;
-const STOP=new Set('а и но или на в во к ко с со по для от до из за под над при про это эта этот который которая которые как что штука деталь нужен нужна нужно мне пожалуйста двигатель автомобиль машина авто'.split(' '));
-const ALIASES=[
-[/(?<![\p{L}\p{N}])(качает бензин|подает бензин|подает топливо|качает топливо|насосик)(?![\p{L}\p{N}])/gu,' бензонасос '],
-[/(?<![\p{L}\p{N}])топливный насос(?![\p{L}\p{N}])/gu,' бензонасос '],
-[/(?<![\p{L}\p{N}])бензонасоса?(?![\p{L}\p{N}])/gu,' бензонасос '],
-[/(?<![\p{L}\p{N}])сальники?(?![\p{L}\p{N}])/gu,' сальник '],
-[/(?<![\p{L}\p{N}])(?:даймос|даймоз)(?![\p{L}\p{N}])/gu,' dymos '],
-[/(?<![\p{L}\p{N}])масляный фильтр(?![\p{L}\p{N}])/gu,' фильтр масляный '],
-[/(?<![\p{L}\p{N}])воздушный фильтр(?![\p{L}\p{N}])/gu,' фильтр воздушный ']
-];
-function prepareQuery(raw){
- let q=norm(raw);
- for(const [re,to] of ALIASES)q=q.replace(re,to);
- return [...new Set(q.split(/\s+/).filter(t=>t&&!STOP.has(t)&&t.length>1))];
+let catalog = [], autoSpeak = true;
+const $ = id => document.getElementById(id);
+const names = new Set(), codes = new Map(), compactCodes = new Map();
+const stopWords = new Set(('а и но или на в во к ко с со по для от до из за под над при про это эта этот который которая которые как что штука деталь нужен нужна нужно нужны мне пожалуйста автомобиль машина авто есть ли покажи покажите найди найдите хочу купить у вас наличии сколько стоит цена').split(' '));
+
+// Preserve digits, suffixes and punctuation in article numbers and barcodes.
+function codeKey(value) {
+ return String(value ?? '').trim().toLowerCase().replace(/[‐‑‒–—−]/g,'-')
+   .replace(/\s*([./-])\s*/g,'$1').replace(/\s+/g,' ');
+}
+function addCode(map, key, row) {
+ if (!key) return;
+ if (!map.has(key)) map.set(key, new Set());
+ map.get(key).add(row);
+}
+const forms = new Map();
+for (const group of [
+ 'диск диска диски дисков', 'корзина корзину корзины', 'комплект комплекта',
+ 'стекло стекла стеклу стекол стеклом стекле',
+ 'лобовое лобового лобовому лобовом лобовуха лобовуху ветровое ветрового ветровому ветровом ветр',
+ 'уплотнитель уплотнителя уплотнители уплотнителей резинка резинку',
+ 'сальник сальника сальники сальников сальником',
+ 'ступица ступицы ступицу ступиц ступице',
+ 'втулка втулки втулку втулок', 'наклейка наклейку наклейки',
+ 'бензонасос бензонасоса бензонасосы бензонасосов насосик',
+ 'фильтр фильтра фильтры фильтров', 'масляный масляного масляные',
+ 'воздушный воздушного воздушные', 'насос насоса насосы',
+ 'подшипник подшипника подшипники подшипников',
+ 'выжимной выжимного выжимные', 'двигатель двигателя двигателю двигателе дв движок',
+ 'коленвал коленвала', 'мост моста мосту', 'тормозной тормозного тормозные тормозных тормозная тормозную',
+ 'передний переднего передняя передней передние передних переднее',
+ 'задний заднего задняя задней задние задних заднее',
+ 'левый левая левое левого левой', 'правый правая правое правого правой',
+ 'полоса полосой полосы', 'патриот патриота патриоте patriot',
+ 'хантер хантера хантере hunter', 'буханка буханку буханки буханке буханочка',
+ 'газель газели газельку', 'уаз уаза уазик уазика uaz', 'ваз ваза vaz',
+ 'dymos даймос даймоз даимос', 'next некст nехт', 'кпп коробка коробки',
+ 'аккумулятор аккумулятора аккумуляторы акб', 'термостат термостата',
+ 'сцепление сцепления', 'колодка колодки колодок колодку', 'шланг шланга шланги',
+ 'прокладка прокладку прокладки прокладок', 'кольцо кольца колец'
+]) {
+ const words = group.split(' ');
+ for (const word of words) forms.set(word, words[0]);
+}
+function tokens(value) {
+ let s = String(value ?? '').toLowerCase().replace(/ё/g,'е')
+   .replace(/^(?:я{2,})/,'').replace(/([а-яa-z])(\d)/g,'$1 $2')
+   .replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+ s = (' '+s+' ').replace(/ (?:качает бензин|подает бензин|подает топливо|качает топливо|топливный насос|насос топливный|топливного насоса) /g,' бензонасос ')
+   .replace(/ (?:электробензонасос[аы]?|электро бензонасос) /g,' бензонасос электро ')
+   .replace(/ (?:г )?3302 /g,' газель 3302 ')
+   .replace(/ (?:о п|обратн(?:ая|ой) полярност[ьи]) /g,' обратная ')
+   .replace(/ (?:п п|прям(?:ая|ой) полярност[ьи]) /g,' прямая ')
+   .replace(/ без полосы /g,' бесполосы ');
+ return s.trim().split(/\s+/).filter(Boolean).map(w=>forms.get(w)||w);
+}
+// These nouns describe the product itself only at the start of its catalog name.
+const parts = new Set('стекло уплотнитель сальник бензонасос фильтр двигатель подшипник термостат аккумулятор насос колодка сцепление'.split(' '));
+const accessories = new Set('диск корзина вилка педаль цилиндр трос бачок наклейка втулка шланг резинка прокладка кольцо реле шестерня датчик кнопка ручка крышка корпус кронштейн болт вал трубка ремень подушка муфта гайка шайба опора хомут патрубок щетка ремкомплект комплект провода провод разъем сетка'.split(' '));
+function buildIndex(data) {
+ names.clear();
+ codes.clear();
+ compactCodes.clear();
+ catalog = data.map(x=>{
+  const words = tokens(x['Наименование']);
+  let part = words[0];
+  if (part==='комплект' && words[1]==='сцепление') part='сцепление';
+  if (part==='элемент' && words[2]==='фильтр') part='фильтр';
+  if (part==='лобовое' && words[1]==='стекло') part='стекло';
+  if (words.includes('уаз') && (words.includes('452') || words.includes('3741'))) words.push('буханка');
+  for (const word of words) names.add(word);
+  const row = {x, stock:Number(x['Факт.Остаток'])||0, words, part};
+  for (const value of [x['Артикул'], okdpValue(x), x['Штрих-код']]) {
+   const key = codeKey(value);
+   addCode(codes,key,row);
+   if (/^\d{3,5}-\d{6,8}(-\d+)?$/.test(key)) addCode(compactCodes,key.replace(/-/g,''),row);
+  }
+  return row;
+ });
+}
+const spellings = [...forms.keys()].filter(w=>w.length>=6 && parts.has(forms.get(w)));
+function correctWord(word) {
+ if (word.length<6 || !/^[а-я]+$/.test(word) || forms.has(word) || names.has(word)) return word;
+ const possible = new Set(spellings.filter(w=>oneEdit(w,word)).map(w=>forms.get(w)));
+ return possible.size===1 ? [...possible][0] : word;
+}
+function oneEdit(a,b) {
+ if (Math.abs(a.length-b.length)>1) return false;
+ let i=0;
+ while(i<a.length && a[i]===b[i]) i++;
+ return a.slice(i+Number(a.length>=b.length))===b.slice(i+Number(b.length>=a.length));
+}
+function findRows(raw) {
+ if (!raw) return catalog;
+ const key = codeKey(raw);
+ const id = key.replace(/^(?:артикул|арт\.?|код по окдп|код|окдп|штрих[ -]?код)[: №]+/,'');
+ let exact = codes.get(key) || codes.get(id);
+ if (!exact && /^\d{3,5} \d{6,8}( \d+)?$/.test(id)) exact=codes.get(id.replace(/ /g,'-'));
+ if (!exact && /^\d{9,}$/.test(id)) exact=compactCodes.get(id);
+ if (exact) return [...exact].sort((a,b)=>b.stock-a.stock);
+ if (id!==key || /^\d{5,}$|^\d+[-/.][\d\p{L}./-]+$/u.test(id)) return [];
+ // Correct a single spelling error only in unambiguous product words.
+ const terms = [...new Set(tokens(raw).filter(t=>!stopWords.has(t)).map(correctWord))];
+ if (!terms.length) return [];
+ const firstPart = terms.find(t=>t!=='двигатель' && (parts.has(t)||accessories.has(t)))
+   || (terms.includes('двигатель') ? 'двигатель' : '');
+ // A part mentioned in a query such as «втулка сальника» is a qualifier.
+ let part = parts.has(firstPart) ? firstPart : '';
+ if (!firstPart && terms.includes('лобовое')) part='стекло';
+ return catalog.filter(row=>(!part || row.part===part) && terms.every(t=>row.words.includes(t)))
+  .sort((a,b)=>Number(b.part===firstPart)-Number(a.part===firstPart)||b.stock-a.stock);
 }
 function pickRussianVoice(){
  let vs='speechSynthesis'in window?speechSynthesis.getVoices():[],ru=vs.filter(v=>(v.lang||'').toLowerCase().startsWith('ru'));
@@ -76,56 +169,49 @@ function say(t){
  u.onend=u.onerror=()=>{$('avatar').classList.remove('speaking');$('talking').textContent='Готова продолжить поиск.'};
  speechSynthesis.speak(u);
 }
-function dist(a,b){
- if(Math.abs(a.length-b.length)>1)return 9;
- let p=Array.from({length:b.length+1},(_,i)=>i);
- for(let i=1;i<=a.length;i++){let c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(c[j-1]+1,p[j]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}
- return p[b.length];
-}
-function searchableText(x){
- return norm(Object.entries(x||{}).filter(([k,v])=>typeof v==='string'||typeof v==='number').map(([k,v])=>String(v)).join(' '));
-}
-function termMatches(term,words){
- if(words.includes(term))return true;
- if(term.length>=5)return words.some(w=>w.length>=term.length-1&&Math.abs(w.length-term.length)<=1&&dist(term,w)<=1);
- return false;
-}
-function rankItem(x,terms){
- const h=searchableText(x),words=[...new Set(h.split(/\s+/))];
- const matched=terms.filter(t=>termMatches(t,words)).length;
- return {x,hits:matched,total:terms.length,stock:Number(x['Факт.Остаток'])||0,score:matched*10};
-}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function money(v){let n=Number(v);return Number.isFinite(n)?n.toLocaleString('ru-RU')+' ₽':'Цена не указана'}
 function okdpValue(x){
  const entry=Object.entries(x||{}).find(([k,v])=>/окдп/i.test(k)&&v!==null&&String(v).trim()!=='');
- return entry?String(entry[1]):'';
+ return entry?String(entry[1]).trim():'';
 }
-function itemHtml(o){
- const x=o.x,n=JSON.stringify(String(x['Наименование']||'')).replace(/</g,'\\u003c'),
- a=JSON.stringify(String(x['Артикул']||'')).replace(/</g,'\\u003c'),photo=String(x['Фото']||'').trim(),
- okdp=okdpValue(x);
+function itemHtml(o,index){
+ const x=o.x, photo=String(x['Фото']||'').trim(), okdp=okdpValue(x);
  return `<article class="item"><div class="name">${esc(x['Наименование'])}</div>
  ${photo?`<img class="product-photo" src="${esc(photo)}" alt="${esc(x['Наименование'])}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">`:''}
  <div class="meta"><span>Арт.: ${esc(x['Артикул']||'—')}</span><span class="price">${money(x['Цена'])}</span><span class="stock" style="color:${o.stock>0?'#65d5b5':o.stock<0?'#ffad85':'#a9b8cb'}">Остаток: ${o.stock}</span></div>
- ${okdp?`<div class="okdp"><strong>ОКДП:</strong> ${esc(okdp)}</div>`:''}
+ <div class="okdp"><strong>ОКДП:</strong> ${esc(okdp||'не указан')}</div>
  ${x['Поставщик']?`<div class="meta">Поставщик: ${esc(x['Поставщик'])}</div>`:''}
- <div class="item-actions"><button class="secondary" onclick='speakOne(${n},${a},${Number(x['Цена'])||0},${o.stock})'>🔊 Озвучить</button></div></article>`;
+ <div class="item-actions"><button class="secondary" data-speak="${index}">🔊 Озвучить</button></div></article>`;
 }
+let visibleRows = [];
+$('results').addEventListener('click',event=>{
+ const button=event.target.closest('button[data-speak]');
+ if(!button) return;
+ const row=visibleRows[Number(button.dataset.speak)];
+ if(row) say(`${row.x['Наименование']}. Артикул ${row.x['Артикул']||'не указан'}. Цена ${money(row.x['Цена'])}. Остаток ${row.stock} штук.`);
+});
 function search(){
- if(!catalog.length)return;
- const raw=$('q').value.trim(),terms=prepareQuery(raw);
- const all=terms.length?catalog.map(x=>rankItem(x,terms)).filter(o=>o.hits===o.total).sort((a,b)=>b.score-a.score||b.stock-a.stock):catalog.map(x=>({x,hits:0,total:0,stock:Number(x['Факт.Остаток'])||0}));
- const yes=all.filter(o=>o.stock>0),no=all.filter(o=>o.stock<=0),rows=$('inStock').checked?yes:(yes.length?yes:no);
- $('count').textContent=raw?(yes.length?`В наличии: ${yes.length} · без остатка: ${no.length}`:`В наличии нет · точных совпадений: ${no.length}`):`Всего позиций: ${catalog.length}`;
- let html=rows.slice(0,80).map(itemHtml).join('');
- if(raw&&!all.length)html='<div class="empty">Точного совпадения по всем словам запроса нет. Проверьте название, модель автомобиля или артикул.</div>';
- else if(raw&&!yes.length)html=`<div class="empty">Подходящих товаров в наличии нет. Ниже записи каталога без положительного остатка.</div>`+html+`<div class="item"><div class="name">Поиск у других продавцов</div><div class="hint">Внешний поиск. Цены, наличие и совместимость проверяйте у продавца.</div><button onclick="window.open('https://www.google.com/search?q='+encodeURIComponent($('q').value+' автозапчасти купить'),'_blank','noopener')">🌐 Искать в интернете</button></div>`;
- else if(!rows.length)html='<div class="empty">Ничего не найдено. Попробуйте другое название или артикул.</div>';
- else if(raw&&no.length)html+=`<div class="hint">Показаны товары с положительным остатком. Ещё ${no.length} точных совпадений без наличия.</div>`;
+ if(!catalog.length)return 0;
+ const raw=$('q').value.trim(), all=findRows(raw);
+ const yes=all.filter(o=>o.stock>0), absent=all.length-yes.length;
+ const rows=$('inStock').checked||yes.length ? yes : all;
+ $('count').textContent=raw?`В наличии: ${yes.length} · без остатка: ${absent}`:`Всего позиций: ${catalog.length}`;
+ visibleRows=rows.slice(0,80);
+ let html=visibleRows.map(itemHtml).join('');
+ if(raw&&!yes.length){
+  const message=!all.length?'Совпадений нет. Проверьте название, модель или код детали.':
+    rows.length?'В наличии нет. Ниже товары без положительного остатка.':'В наличии нет. Снимите галочку, чтобы увидеть товары без остатка.';
+  html='<div class="empty">'+message+'</div>'+html+
+   '<div class="item"><div class="name">Поиск у других продавцов</div><div class="hint">Цены, наличие и совместимость проверяйте у продавца.</div><button id="outside">🌐 Искать в интернете</button></div>';
+ }else if(raw&&absent){
+  html+=`<div class="hint">Показаны товары в наличии. Ещё ${absent} без остатка.</div>`;
+ }
+ if(rows.length>visibleRows.length) html+='<div class="hint">Показаны первые 80 позиций. Уточните запрос.</div>';
  $('results').innerHTML=html;
+ if($('outside')) $('outside').onclick=()=>window.open('https://www.google.com/search?q='+encodeURIComponent(raw+' автозапчасти купить'),'_blank','noopener');
+ return yes.length;
 }
-window.speakOne=(n,a,p,s)=>say(`${n}. Артикул ${a||'не указан'}. Цена ${money(p)}. Остаток ${s} штук.`);
 $('q').addEventListener('input',search);$('inStock').addEventListener('change',search);
 $('clear').onclick=()=>{if('speechSynthesis'in window)speechSynthesis.cancel();$('avatar').classList.remove('speaking');$('q').value='';$('inStock').checked=false;search();$('status').textContent='Поиск очищен.'};
 $('speak').onclick=()=>say('Здравствуйте! Я помогу найти автозапчасти для УАЗ, ВАЗ и ГАЗели. Назовите деталь, автомобиль или артикул.');
@@ -134,11 +220,19 @@ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(SR){
  let rec=new SR();rec.lang='ru-RU';rec.interimResults=false;rec.maxAlternatives=1;
  $('mic').onclick=()=>{try{rec.start();$('status').textContent='Слушаю…'}catch(e){$('status').textContent='Микрофон уже активен.'}};
- rec.onresult=e=>{$('q').value=e.results[0][0].transcript;search();$('status').textContent='Распознано: '+$('q').value;if(autoSpeak){let n=catalog.map(x=>rankItem(x,prepareQuery($('q').value))).filter(o=>o.hits===o.total&&o.stock>0).length;say(n?`Поняла. В магазине есть ${n} подходящих позиций.`:'Точного совпадения в наличии не нашла.');}};
+ rec.onresult=e=>{
+  $('q').value=e.results[0][0].transcript;
+  const n=search();
+  $('status').textContent='Распознано: '+$('q').value;
+  if(autoSpeak) {
+   const form = n%100>=11 && n%100<=14 ? 'позиций' : n%10===1 ? 'позиция' : [2,3,4].includes(n%10) ? 'позиции' : 'позиций';
+   say(n?`В наличии ${n} ${form}.`:'Точного совпадения в наличии не нашла.');
+  }
+ };
  rec.onerror=e=>$('status').textContent='Не удалось распознать речь: '+e.error;rec.onend=()=>{if($('status').textContent==='Слушаю…')$('status').textContent=''};
 }else $('mic').onclick=()=>$('status').textContent='Голосовой ввод недоступен. Откройте сайт в Chrome на Android.';
-fetch('catalog.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{catalog=d;$('count').textContent='Всего позиций: '+catalog.length;search()}).catch(()=>$('results').innerHTML='<div class="empty">Не удалось загрузить каталог. Проверьте catalog.json.</div>');
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+fetch('catalog.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{buildIndex(d);search()}).catch(()=>$('results').innerHTML='<div class="empty">Не удалось загрузить каталог. Проверьте catalog.json.</div>');
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{}));
 </script>
 </body>
 </html>
