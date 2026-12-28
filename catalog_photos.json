@@ -388,5 +388,105 @@
     "name": "Болт М 12*1,25 /штуцер тормозной передний",
     "code": "452-3501082",
     "url": "https://uaz-orel.ru/website/var/tmp/thumb_4891__270x270.jpeg"
+  },
+  "337143-3/М": {
+    "name": "Болт М 12*1,25*30 /крепления распредвала",
+    "code": "201563-П29",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_4882__270x270.jpeg"
+  },
+  "5615-11/М": {
+    "name": "Болт М 12*1,25*80/стяжки задн. рессоры Г-3302",
+    "code": "201577-П29",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_6511__270x270.jpeg"
+  },
+  "12908-10/М": {
+    "name": "Болт М 14*1,5 *150/ ГБЦ дв. 514 н/о ЕВРО-3 `ЗМЗ`",
+    "code": "514.1003050-20",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_4917__270x270.jpeg"
+  },
+  "26657-62/М": {
+    "name": "Болт М 16*1,5*120 / крепления рессоры Г-3302",
+    "code": "291156",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_6244__270x270.jpeg"
+  },
+  "39345-63/М": {
+    "name": "Болт М 16*1,5*200 / крепления попер. тяги верх.рычага УАЗ Профи",
+    "code": "236031-2909101",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_6450__270x270.jpeg"
+  },
+  "14111-10/М": {
+    "name": "Болт М 6*1*39/кл. крышки дв. 40904, 40524, 40525 ЕВРО-3",
+    "code": "40624-1007252",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_5188__270x270.jpeg"
+  },
+  "29042-10/М": {
+    "name": "Болт М 8*1*25 /многоцелевой",
+    "code": "201478",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_4859__270x270.jpeg"
+  },
+  "4530-94": {
+    "name": "Брызговик УАЗ 3303 платформы задний (с резинкой)",
+    "code": "33036-8511020",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_1718__270x270.jpeg"
+  },
+  "0020-100/5": {
+    "name": "Брызговик УАЗ 469 задний (к-т)",
+    "code": "469-5107514/15",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_824__270x270.jpeg"
+  },
+  "4426-94/5": {
+    "name": "Брызговик УАЗ 469 задний левый /с резинкой",
+    "code": "469-5107511",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_1720__270x270.jpeg"
+  },
+  "35868-94/5": {
+    "name": "Брызговик УАЗ 469 передний левый /с резинкой",
+    "code": "3151-20-1101123-02",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_1721__270x270.jpeg"
+  },
+  "35869-94/5": {
+    "name": "Брызговик УАЗ 469 передний правый /с резинкой",
+    "code": "31512-1101122-02",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_1723__270x270.jpeg"
+  },
+  "38238-100/5": {
+    "name": "Брызговик УАЗ Патриот перед./зад. (к-т)",
+    "code": "3163-8404320/21",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_3062__270x270.jpeg"
+  },
+  "40218-100/5": {
+    "name": "Брызговик УАЗ передний (шт) `Уралэластомер`",
+    "code": "450Д-5107310",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_5830__270x270.jpeg"
+  },
+  "16716-129/68.1": {
+    "name": "Буфер крышки кожуха центр. стойки УАЗ 469, Хантер",
+    "code": "3741-5303045",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_5585__270x270.jpeg"
+  },
+  "0841-52/33": {
+    "name": "Вал КПП вторичный УАЗ КПП-5 `АДС`",
+    "code": "255-1701105",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_5189__270x270.jpeg"
+  },
+  "44524-52/33": {
+    "name": "Вал КПП промежуточный УАЗ КПП-5 `MetalPart`",
+    "code": "255-1701049",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_5038__270x270.jpeg"
+  },
+  "2014-52/34": {
+    "name": "Вал муфты КПП УАЗ 452",
+    "code": "451Д-1702150",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_4735__270x270.jpeg"
+  },
+  "22119-52/34": {
+    "name": "Вал муфты КПП УАЗ 452 5-ст КПП",
+    "code": "2206-1702127",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_5158__270x270.jpeg"
+  },
+  "0846-68/47": {
+    "name": "Вал педали сцепления УАЗ 452 `MetalPart`",
+    "code": "452-1602054",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_1434__270x270.jpeg"
   }
 }
