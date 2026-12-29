@@ -588,5 +588,105 @@
     "name": "Вкладыши 0,25 коренные ВАЗ/ 2101-07, 2121",
     "code": "2101-1000102-11",
     "url": "https://uaz-orel.ru/website/var/tmp/thumb_3049__270x270.jpeg"
+  },
+  "2158-2": {
+    "name": "Вкладыши 0,25 шатунные",
+    "code": "ВК24-1000104-ВР",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_429__270x270.jpeg"
+  },
+  "В20822-113": {
+    "name": "Вкладыши 0,5 коренные ВАЗ/ 2101-2107",
+    "code": "2101-1000102-12",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_3051__270x270.jpeg"
+  },
+  "В01105-113": {
+    "name": "Вкладыши 0,5 шатунные ВАЗ/ 2101-09",
+    "code": "21010-1000104-12",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_1577__270x270.jpeg"
+  },
+  "0482-2": {
+    "name": "Вкладыши 0,75 шатунные",
+    "code": "ВК24-1000104-ЕР",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_430__270x270.jpeg"
+  },
+  "В02125-113": {
+    "name": "Вкладыши 0,75 шатунные ВАЗ/ 2101-09",
+    "code": "21010-1000104-13",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_1578__270x270.jpeg"
+  },
+  "12675-129/68.1": {
+    "name": "Втулка крепления тяги нар. ручки двери УАЗ ПАТРИОТ",
+    "code": "3160-6105242",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_6428__270x270.jpeg"
+  },
+  "5820-87/9": {
+    "name": "Втулка стартера УАЗ малого (3 шт)",
+    "code": "СТ42.3708",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_3275__270x270.jpeg"
+  },
+  "1527-87/9": {
+    "name": "Втулка стартера УАЗ малого (3 шт) `Энергомаш`",
+    "code": "3708402",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_4621__270x270.jpeg"
+  },
+  "31848-3/43": {
+    "name": "Втулка установочная головки цилиндров дв. 402, 4021, 4026, 410, 4104 `ЗМЗ`",
+    "code": "13-1003085-01",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_5564__270x270.jpeg"
+  },
+  "30341-16/Е2": {
+    "name": "Втулка фланца приемной трубы Г-3302, Бизнес, Соболь дв. 4216 (к-т)",
+    "code": "3302-1203218",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_5515__270x270.jpeg"
+  },
+  "44000-33/59": {
+    "name": "Втулка цапфы УАЗ (к-т)/ бронза",
+    "code": "69-2304083-10",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_5394__270x270.jpeg"
+  },
+  "0054-3/43": {
+    "name": "Втулка шатуна УАЗ",
+    "code": "21-1004052",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_375__270x270.jpeg"
+  },
+  "1909-93/24": {
+    "name": "Выключатель (кнопка) УАЗ `Патриот` дополнительного отопителя",
+    "code": "3163-3710010",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_4959__270x270.jpeg"
+  },
+  "2511-93/24": {
+    "name": "Выключатель (кнопка) УАЗ освещ. салона",
+    "code": "31514-3710050",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_5633__270x270.jpeg"
+  },
+  "10277-15/58": {
+    "name": "Гайка ступицы Г-3302 передней",
+    "code": "4599524-411",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_5534__270x270.jpeg"
+  },
+  "0488-М5.26/М": {
+    "name": "Гайка хвостовика `Красная этна`",
+    "code": "292917-П29",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_6612__270x270.jpeg"
+  },
+  "2503-94/20": {
+    "name": "Генератор УАЗ 90 А дв. 405/406/409/514 `ПРАМО`",
+    "code": "5122.3771",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_4433__270x270.jpeg"
+  },
+  "1466-94/20": {
+    "name": "Генератор УАЗ 90 А дв. 406/409 `БАТЭ`",
+    "code": "3212.3771000",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_5342__270x270.jpeg"
+  },
+  "39009-20/Р10": {
+    "name": "Гидромуфта ГАЗель дв. Cummins 2,8 `MetalPart`",
+    "code": "3302-1308060",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_6096__270x270.jpeg"
+  },
+  "18199-10/38": {
+    "name": "Гидронатяжитель цепи дв. 405/406/409/514 под двухрядную цепь",
+    "code": "406-1006100-70",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_5159__270x270.jpeg"
   }
 }
