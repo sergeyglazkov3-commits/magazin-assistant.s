@@ -748,5 +748,55 @@
     "name": "ДМРВ УАЗ 3160 (20.3855) ЕВРО-2 `Cartronic`",
     "code": "CTR0069758",
     "url": "https://uaz-orel.ru/website/var/tmp/thumb_6043__270x270.jpeg"
+  },
+  "337149-15/30": {
+    "name": "Заглушка КПП Г-3302",
+    "code": "260305-П",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_6248__270x270.jpeg"
+  },
+  "0584-15/69": {
+    "name": "Замок двери Г- 3302 левый внутренний",
+    "code": "3302-6105485",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_5293__270x270.jpeg"
+  },
+  "2548-129/69": {
+    "name": "Замок двери УАЗ 3160 внутр. (передний прав)",
+    "code": "3160-6105012",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_6460__270x270.jpeg"
+  },
+  "2367-131/69": {
+    "name": "Замок двери УАЗ 469 правый",
+    "code": "0469-00-6105012-04",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_3203__270x270.jpeg"
+  },
+  "0390-89/1": {
+    "name": "Зеркало УАЗ ХАНТЕР тонкое (к-т)",
+    "code": "3151-8201503/2",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_1729__270x270.jpeg"
+  },
+  "30370-17/53": {
+    "name": "Клапан вакуумного усилителя Г-3302 обратный",
+    "code": "2110-3510040-02",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_5125__270x270.jpeg"
+  },
+  "1758/СТ1": {
+    "name": "Коврик в багажник УАЗ Хантер пластик",
+    "code": "3151-95-5109055",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_858__270x270.jpeg"
+  },
+  "37122/СТ1": {
+    "name": "Коврик в салон УАЗ Патриот (к-т) (задний цельный) `EVA`",
+    "code": "-",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_3077__270x270.jpeg"
+  },
+  "4885-11/55": {
+    "name": "Колодка ручника Газель Next `Автокомпонент` (4 шт)/дисков. тормоза",
+    "code": "C41R923507170",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_5137__270x270.jpeg"
+  },
+  "В19629-115": {
+    "name": "Колодка тормозная ВАЗ 1118, 2170 задняя с ABS/4шт `Lada Image`",
+    "code": "1118-3502090",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_6446__270x270.jpeg"
   }
 }
