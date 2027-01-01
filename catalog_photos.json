@@ -1458,5 +1458,66 @@
     "name": "Рк привода ГРМ ВАЗ 2110-2112 16-ти кл. `Kraft`",
     "code": "KT 685499",
     "url": "https://uaz-orel.ru/website/var/tmp/thumb_3008__270x270.png"
+  },
+  "1708-3/44": {
+    "name": "Сухарь клапана УАЗ (16 шт.)",
+    "code": "417-1007029",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_374__270x270.jpeg"
+  },
+  "0979-С/Е1": {
+    "name": "Рессора УАЗ 452",
+    "code": "0452-00-2902012-04",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_1947__270x270.jpeg"
+  },
+  "В20058-115": {
+    "name": "Колодка тормозная ВАЗ 2101-07 передняя/4 шт `Allied Nippon`",
+    "code": "2101-3501090",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_4843__270x270.jpeg",
+    "similar": true
+  },
+  "0956-75/54": {
+    "name": "Штуцер ГТЦ большой (12/12)",
+    "code": "20-3506005",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_6448__270x270.jpeg"
+  },
+  "17311-75/54": {
+    "name": "Штуцер под трубки d 6 /гайка М 12*1",
+    "code": "20-3506005",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_5924__270x270.jpeg"
+  },
+  "0607-75/54": {
+    "name": "Тройник тормозной УАЗ 469 задний",
+    "code": "469-3506033",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_2185__270x270.jpeg"
+  },
+  "0741-70": {
+    "name": "Корзина сцепления УАЗ 4 ст.КПП лепестковая `MetalPart`",
+    "code": "451-1601090",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_4652__270x270.jpeg",
+    "similar": true
+  },
+  "В6268/В9": {
+    "name": "Шестерня привода спидометра 11 з. ВАЗ 2108-10",
+    "code": "21083-3802821-00",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_4899__270x270.jpeg",
+    "similar": true
+  },
+  "4936/30": {
+    "name": "Шестерня 5 передачи  Газель Next 5-ст. КПП вторичного вала  `Zommer`",
+    "code": "A21R22-1701152",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_5648__270x270.jpeg",
+    "similar": true
+  },
+  "1786/34": {
+    "name": "Шестерня зад. хода УАЗ (с/о) `MetalPart`",
+    "code": "0451-50-1701080-20",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_3810__270x270.jpeg",
+    "similar": true
+  },
+  "5443-15/30": {
+    "name": "Синхронизатор Г-3302 5ст.(с/о) `ГАЗ`",
+    "code": "31029-1701179",
+    "url": "https://www.bazashop.ru/pictures/38431_med.jpg",
+    "similar": true
   }
 }
