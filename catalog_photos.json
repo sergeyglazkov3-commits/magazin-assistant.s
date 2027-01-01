@@ -1263,5 +1263,95 @@
     "name": "Корпус поворот. кулака УАЗ Хантер, Патриот правый `MetalPart`",
     "code": "3162-2304040-95",
     "url": "https://uaz-orel.ru/website/var/tmp/thumb_5870__270x270.jpeg"
+  },
+  "10186": {
+    "name": "Ремень р. 2100 ручейковый УАЗ `Инсерк`",
+    "code": "3163-1308020-30",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_4420__270x270.jpeg"
+  },
+  "5981-39/59": {
+    "name": "Обойма сальника поворотного кулака УАЗ наружная/Спайсер",
+    "code": "3160-2304056",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_5558__270x270.jpeg"
+  },
+  "337194-15/В1": {
+    "name": "Сальник ступицы ГАЗель передней",
+    "code": "3302-3103038",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_5566__270x270.jpeg"
+  },
+  "6547-82/65": {
+    "name": "Шарнир УАЗ длинный (яблоко)",
+    "code": "452-2304061",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_3996__270x270.jpeg"
+  },
+  "1742-82/65": {
+    "name": "Шарнир УАЗ короткий (яблоко)",
+    "code": "452-2304060",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_5767__270x270.jpeg"
+  },
+  "1771-98/В1": {
+    "name": "Подшипник РК 6307 (с канавкой)(вала привода ЗМ) `VBF`",
+    "code": "452-1802060",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_5825__270x270.jpeg"
+  },
+  "0693-98/В1": {
+    "name": "Подшипник РМ ведущей шестерни гл. передачи 7606 `Волжский стандарт`",
+    "code": "469-2402025",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_5865__270x270.jpeg"
+  },
+  "2136-98/В1": {
+    "name": "Подшипник РМ ведущей шестерни гл. передачи 7607 `Волжский стандарт`",
+    "code": "469-2402041",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_6162__270x270.jpeg"
+  },
+  "0513-98/В1": {
+    "name": "Подшипник выжимной УАЗ  688911",
+    "code": "20-1601072",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_5071__270x270.jpeg"
+  },
+  "09463-98/В1": {
+    "name": "Подшипник выжимной УАЗ  688911 с муфтой `АДС` рычажн.сцеп.",
+    "code": "4200.3151-40-1601180",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_6277__270x270.jpeg"
+  },
+  "16908-98/В1": {
+    "name": "Подшипник выжимной УАЗ с муфтой (тонкий вал под вилку н/о) `ESPRA`",
+    "code": "ES124204/3160-160118",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_4630__270x270.jpeg"
+  },
+  "163239-133/Р6": {
+    "name": "Прокладка г/блока универсальная (с герметиком) металл",
+    "code": "24.1003020-10",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_6238__270x270.jpeg"
+  },
+  "22210-129/68.1": {
+    "name": "Прокладка наружней ручки двери УАЗ",
+    "code": "30-5606134",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_5400__270x270.jpeg"
+  },
+  "38241-17/75": {
+    "name": "Прокладка пружины передней подвески ГАЗель-Next полиуретан",
+    "code": "A21R23-2902730-10",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_5740__270x270.jpeg"
+  },
+  "2439-130/68.1": {
+    "name": "Прокладка ручки резиновая УАЗ 452",
+    "code": "450-6105172",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_4938__270x270.png"
+  },
+  "01694-14/21": {
+    "name": "Стекло заднего фонаря  ГАЗель (борт) (н/о)",
+    "code": "171 3716 200",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_6198__270x270.jpeg"
+  },
+  "28450-55/Р2": {
+    "name": "Шланг d 8 топливный, масляный УАЗ  1,4 м (1 штуцер) завод",
+    "code": "3741-1104101-41",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_6105__270x270.jpeg"
+  },
+  "1139-68/47": {
+    "name": "Шланг РЦС УАЗ (завод.)",
+    "code": "452-1602590",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_5860__270x270.jpeg"
   }
 }
