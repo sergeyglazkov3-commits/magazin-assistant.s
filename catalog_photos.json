@@ -1353,5 +1353,110 @@
     "name": "Шланг РЦС УАЗ (завод.)",
     "code": "452-1602590",
     "url": "https://uaz-orel.ru/website/var/tmp/thumb_5860__270x270.jpeg"
+  },
+  "38989": {
+    "name": "Ремень р. 1990 ручейковый УАЗ `BOSCH`",
+    "code": "3163-1308020-21",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_4106__270x270.jpeg"
+  },
+  "3363-2/44": {
+    "name": "Клапан УАЗ (к-т) (с/о) выпускной",
+    "code": "1007015",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_649__270x270.jpeg"
+  },
+  "400295/14": {
+    "name": "Электробензонасос дв. 406 `СОАТЭ` /на раме/",
+    "code": "50-11396010-01",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_2099__270x270.jpeg"
+  },
+  "17103-74/53": {
+    "name": "Цилиндр главный тормозной УАЗ н/о `Fenox`",
+    "code": "3162-3505010",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_4785__270x270.jpeg"
+  },
+  "24641-74/54": {
+    "name": "Цилиндр задний тормозной УАЗ `Хантер` d 25 `Keno`/`АДС`/самоподвод. штуцер М10/",
+    "code": "3151-00-3502040-20",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_6344__270x270.jpeg",
+    "similar": true
+  },
+  "06747-52/36": {
+    "name": "Шестерня РК зад. моста УАЗ (косозуб) `УАЗ`",
+    "code": "3162-1802040",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_4494__270x270.jpeg"
+  },
+  "44129-33/57": {
+    "name": "Цапфа УАЗ `RedBTR`",
+    "code": "69-2304080",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_5963__270x270.jpeg"
+  },
+  "441841-33/58": {
+    "name": "Фланец ведущий с заглушкой УАЗ `RedBTR`",
+    "code": "3162-2304190",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_2560__270x270.jpeg",
+    "similar": true
+  },
+  "2726-51/Р5": {
+    "name": "Прокладка бензонасоса УАЗ резинопробковая",
+    "code": "21-1106170-01",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_2801__270x270.jpeg"
+  },
+  "2142-27": {
+    "name": "Прокладка фары УАЗ 3741, Хантер резиновая (н/о)",
+    "code": "31512-3711024",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_2808__270x270.jpeg"
+  },
+  "3538-27/25": {
+    "name": "Прокладка фары УАЗ 452, 469 резиновая (с/о)",
+    "code": "469-3711024",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_2809__270x270.jpeg"
+  },
+  "В4922-123": {
+    "name": "Ремень генератора ВАЗ/ 6РК 720",
+    "code": "6РК720",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_5516__270x270.jpeg"
+  },
+  "1206-С": {
+    "name": "Стекло надставки передней `Хантер` заднее (1 отв.)",
+    "code": "31519-6113060",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_6263__270x270.jpeg"
+  },
+  "4729-9/В3": {
+    "name": "Фильтр масляный W940/25 (ГАЗель NEXТ через переходник)",
+    "code": "W940/25",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_3303__270x270.jpeg"
+  },
+  "0421-65/40": {
+    "name": "Маховик УАЗ дв. 405/406/409 `Прогресс`",
+    "code": "4062.1005115",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_2956__270x270.jpeg",
+    "similar": true
+  },
+  "1037-3/44": {
+    "name": "Палец поршневой УАЗ 100 л.с. (к-т)",
+    "code": "421-1004019",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_710__270x270.jpeg"
+  },
+  "0059-4/42": {
+    "name": "Поршни 100,5 УАЗ (гр. В)/узкие кольца `УМЗ`",
+    "code": "42164.1004017-Р3",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_2975__270x270.jpeg"
+  },
+  "1320-23/38": {
+    "name": "Рк привода ГРМ 405/406/409 `Прогресс` ЕВРО-2,3 (инжектор)",
+    "code": "406.3906625-10",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_740__270x270.jpeg",
+    "similar": true
+  },
+  "В10165-113": {
+    "name": "Рк привода ГРМ ВАЗ 2108-2115 8-ми кл `Gates`",
+    "code": "21080-1006040-86",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_3003__270x270.jpeg",
+    "similar": true
+  },
+  "В46709-113": {
+    "name": "Рк привода ГРМ ВАЗ 2110-2112 16-ти кл. `Kraft`",
+    "code": "KT 685499",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_3008__270x270.png"
   }
 }
