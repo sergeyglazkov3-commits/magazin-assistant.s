@@ -1609,5 +1609,81 @@
     "name": "Шкив-демпфер ВАЗ/2110,2170 16-ти кл.",
     "code": "21120-1005058-04",
     "url": "https://uaz-orel.ru/website/var/tmp/thumb_1702__270x270.jpeg"
+  },
+  "2114-131/5": {
+    "name": "Косынка угловая УАЗ 452 левая",
+    "code": "",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_871__270x270.jpeg"
+  },
+  "440884-С": {
+    "name": "Крыло переднее УАЗ `Патриот` левое с/о (пластик)",
+    "code": "3163-8403011/3163840",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_5044__270x270.jpeg"
+  },
+  "440885-С": {
+    "name": "Крыло переднее УАЗ `Патриот` правое с/о (пластик)",
+    "code": "3163-8403010/3163-84",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_5045__270x270.jpeg"
+  },
+  "10669/Е1": {
+    "name": "Панель приборов УАЗ 469 (завод)",
+    "code": "",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_953__270x270.jpeg"
+  },
+  "23689-С": {
+    "name": "Защита УАЗ 469 передняя",
+    "code": "",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_4154__270x270.jpeg"
+  },
+  "1022-С/Е1": {
+    "name": "Лист 1 рессоры УАЗ Патриот (с сайлентблоками)",
+    "code": "3163-2912015-10",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_1256__270x270.jpeg"
+  },
+  "09612-11/79": {
+    "name": "Серьга рессоры Г-3302/2705 в сб. `ГАЗ`",
+    "code": "Р3302-2902464Р",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_1383__270x270.jpeg",
+    "similar": true
+  },
+  "12873/15": {
+    "name": "Клапан адсорбера/ вентилияции бака УАЗ Патриот ЕВРО-3,4,5",
+    "code": "3163-1164200",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_5757__270x270.jpeg"
+  },
+  "В36281-116": {
+    "name": "Диск тормозной ВАЗ 2110, 2190 `Lada Image`",
+    "code": "21100-3501070-00",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_5262__270x270.jpeg",
+    "similar": true
+  },
+  "28669-76/55": {
+    "name": "Колодка тормозная УАЗ Профи `УАЗ`",
+    "code": "236021-3502082",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_5107__270x270.jpeg"
+  },
+  "В44114-115": {
+    "name": "Колодка тормозная ВАЗ 2101-07, 2121-213, 2123 задняя/4 шт `Lada Image`",
+    "code": "21010-3502090",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_5979__270x270.jpeg",
+    "similar": true
+  },
+  "2648-59/53": {
+    "name": "Усилитель вакуумный УАЗ `MetalPart`",
+    "code": "42020.3151-3510010-0",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_3252__270x270.jpeg",
+    "similar": true
+  },
+  "38903/СТ1": {
+    "name": "Радиатор охлаждения Газель Бизнес  2-х рядный (под рамку) алюм. `Прамо`",
+    "code": "33027.1301010-210",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_4633__270x270.jpeg",
+    "similar": true
+  },
+  "0756-97/8": {
+    "name": "Катушка зажигания Б-116 `Startvolt`",
+    "code": "116-3705000",
+    "url": "https://uaz-orel.ru/website/var/tmp/thumb_6085__270x270.jpeg",
+    "similar": true
   }
 }
